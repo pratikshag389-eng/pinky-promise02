@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 import { CelebrationScreen } from './components/CelebrationScreen';
 import { CursorSparkles } from './components/CursorSparkles';
-import { FloatingBackdrop } from './components/Decorations';
+import { CoquetteBowSvg, FloatingBackdrop } from './components/Decorations';
 import { LandingScreen } from './components/LandingScreen';
+import { ProcrastinationDetector } from './components/ProcrastinationDetector';
 import { QuestionScreen } from './components/QuestionScreen';
 import {
   playCelebrationChime,
@@ -17,6 +18,7 @@ export default function App() {
   const [stage, setStage] = useState<ScreenStage>('LANDING');
   const [noAttempts, setNoAttempts] = useState(0);
   const [soundEnabled, setSoundEnabled] = useState(false);
+  const [detectorOpen, setDetectorOpen] = useState(false);
 
   const handleToggleSound = () => {
     const next = !soundEnabled;
@@ -49,6 +51,11 @@ export default function App() {
     playPopSound(soundEnabled);
     setNoAttempts(0);
     setStage('LANDING');
+  };
+
+  const handleOpenDetector = () => {
+    playPopSound(soundEnabled);
+    setDetectorOpen(true);
   };
 
   // Background hearts gently speed up as ragebait chaos escalates
@@ -119,8 +126,25 @@ export default function App() {
         )}
       </main>
 
+      {/* Floating Procrastination Detector Button */}
+      <button
+        type="button"
+        onClick={handleOpenDetector}
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#FF69A4] to-[#FF85B8] border-2 border-white px-4 py-2.5 sm:px-5 sm:py-3 text-xs sm:text-sm font-bold text-white shadow-[0_12px_28px_-6px_rgba(255,105,164,0.6)] transition-transform duration-200 hover:scale-[1.05] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF69A4] whitespace-nowrap cursor-pointer"
+      >
+        <CoquetteBowSvg className="w-5 h-3.5 shrink-0" />
+        <span>Check my productivity 💗</span>
+      </button>
+
+      {/* The Procrastination Detector Popup */}
+      <ProcrastinationDetector
+        isOpen={detectorOpen}
+        soundEnabled={soundEnabled}
+        onClose={() => setDetectorOpen(false)}
+      />
+
       {/* Quiet Humorous Footer */}
-      <footer className="relative z-10 w-full px-4 py-5 text-center text-xs sm:text-sm text-[#704159]/85">
+      <footer className="relative z-10 w-full px-4 pt-5 pb-16 sm:pb-6 text-center text-xs sm:text-sm text-[#704159]/85">
         Made with love, glitter and academic pressure.
       </footer>
     </div>

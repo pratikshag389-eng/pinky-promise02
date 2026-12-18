@@ -17,6 +17,7 @@ A Pinterest-inspired, girly coquette ragebait web experience built for the **Bea
     │   ├── CursorSparkles.tsx        # Subtle pointer sparkle/heart trail
     │   ├── Decorations.tsx           # Floating backdrop, washi tape, SVG doodles, stickers
     │   ├── LandingScreen.tsx         # Opening "HEY POOKIE! 🎀" screen
+    │   ├── ProcrastinationDetector.tsx # Floating "Check my productivity 💗" popup
     │   └── QuestionScreen.tsx        # Bounded evasive NO button & escalating chaos
     ├── utils/
     │   └── sound.ts                  # Synthesized Web Audio API chimes (OFF by default)
